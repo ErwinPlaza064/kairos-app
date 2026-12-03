@@ -84,7 +84,11 @@ h2{font-size:var(--head);max-width:16ch}
 
 /* QUIENES SOMOS */
 .carta{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;padding:0 24px}
-.carta h2{grid-column:1/6}
+.carta .qs-head{grid-column:1/6;display:flex;flex-direction:column;gap:40px}
+.ilus-qs{width:100%;max-width:440px;height:auto}
+.firma-row{display:grid;grid-template-columns:5fr 7fr;gap:24px;align-items:center;padding:56px 24px 0}
+.ilus-firma{width:100%;max-width:420px;height:auto}
+.ilus-mv{width:100%;max-width:420px;height:auto;align-self:center}
 .carta .txt{grid-column:6/13;display:grid;gap:1.2em;max-width:60ch}
 .dist{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--m);padding:0 var(--m);margin-top:72px}
 .dist h3{grid-column:1/-1;font-size:clamp(1.5rem,2.6vw,2.5rem);padding:0 16px 8px}
@@ -92,7 +96,7 @@ h2{font-size:var(--head);max-width:16ch}
 .dist h4{display:block;font-size:1.375rem;font-weight:600;letter-spacing:-.02em;line-height:1.1;margin-bottom:12px}
 .d1{background:var(--navy);color:#fff}.d2{background:var(--sky);color:var(--ink)}.d3{background:var(--blue);color:#fff}.d4{background:#fff}
 .d2 h4,.d4 h4{color:var(--navy)}
-.firma{display:grid;gap:1.2em;justify-items:start;padding:56px 24px 0;margin-left:calc(5/12*100%);max-width:calc(7/12*100% + 0px)}
+.firma{display:grid;gap:1.2em;justify-items:start}
 .firma p{max-width:60ch}
 
 /* MISION VISION */
@@ -225,10 +229,11 @@ footer{margin-top:clamp(80px,12vw,200px);background:var(--navy);color:#fff;min-h
   .big,.facts{grid-column:1/-1}
   .big p{position:static;width:auto;padding:16px 16px 12px;background:none}
   .fieldmap{min-height:200px}
-  .carta{grid-template-columns:1fr}.carta h2,.carta .txt{grid-column:1/-1}
+  .carta{grid-template-columns:1fr}.carta .txt{grid-column:1/-1}
   .dist{grid-template-columns:1fr 1fr;gap:6px;padding:0 6px;margin-top:48px}
   .dist>div{min-height:0}
-  .firma{margin-left:0;max-width:none;padding:40px 16px 0}
+  .firma-row{grid-template-columns:1fr;padding:40px 16px 0}.ilus-firma{max-width:300px}
+  .carta .qs-head{grid-column:1/-1;gap:24px}.ilus-qs{max-width:320px}.ilus-mv{max-width:280px}
   .mv,.pk{grid-template-columns:1fr;min-height:0}
   .mv>div{min-height:50svh}.mv p{max-width:44ch}
   .pk>div{min-height:0;padding:48px 20px}
@@ -319,7 +324,10 @@ footer{margin-top:clamp(80px,12vw,200px);background:var(--navy);color:#fff;min-h
 <!-- ========== QUIENES SOMOS (carta de presentación) ========== -->
 <section class="sec" id="quienes" aria-labelledby="t-qs">
   <div class="carta">
-    <h2 id="t-qs" data-r>Quiénes somos</h2>
+    <div class="qs-head">
+      <h2 id="t-qs" data-r>Quiénes somos</h2>
+      <img class="ilus-qs" data-r style="--d:120ms" src="img/ilus-equipo.svg" width="867" height="326" alt="Ilustración: equipo trabajando junto en una mesa" loading="lazy">
+    </div>
     <div class="txt" data-r style="--d:90ms">
       <p>En KAIROS acompañamos a pequeñas y medianas empresas en el análisis y fortalecimiento de su operación gerencial, administrativa, humana y tecnológica. Trabajamos con organizaciones que buscan ordenar procesos, clarificar funciones, fortalecer el clima laboral o dar seguimiento puntual a proyectos clave.</p>
       <p>A diferencia de contratar cinco proveedores aislados, este portafolio reúne en un solo espacio el servicio principal de las cinco personas consultoras que integramos KAIROS. Cada especialidad conserva su propia metodología, herramientas y alcances, pero se articula bajo una visión coordinada para resolver lo que tu empresa realmente necesita.</p>
@@ -333,10 +341,13 @@ footer{margin-top:clamp(80px,12vw,200px);background:var(--navy);color:#fff;min-h
     <div class="d3" data-r style="--d:140ms"><h4>Trabajo verificable</h4><p>Cada servicio tiene alcance, tiempo y entregables documentados.</p></div>
     <div class="d4" data-r style="--d:210ms"><h4>Información completa</h4><p>El catálogo general resume la oferta; los Books individuales contienen el detalle de cada especialidad.</p></div>
   </div>
+  <div class="firma-row">
+  <img class="ilus-firma" data-r src="img/ilus-metas.svg" width="960" height="560" alt="Ilustración: equipo revisando metas cumplidas" loading="lazy">
   <div class="firma" data-r>
     <p>Te invitamos a revisar el Dossier de Servicios de Consultoría para conocer a detalle cómo trabajamos y qué entregables obtienes en cada etapa. Si deseas que conversemos sobre algún reto actual de tu empresa, con gusto agendamos una breve revisión inicial sin compromiso.</p>
     <p><b>Cordialmente, Equipo KAIROS</b><br>Consultoría Estratégica KAIROS</p>
     <a class="btn dark" href="https://www.canva.com/design/DAHchR2I9Uw/Z-yymyk_y8Sdvnx1JEuiTw/view" target="_blank" rel="noopener">Ver el dossier completo</a>
+  </div>
   </div>
 </section>
 
@@ -349,6 +360,7 @@ footer{margin-top:clamp(80px,12vw,200px);background:var(--navy);color:#fff;min-h
     </div>
     <div class="b" data-r style="--d:100ms">
       <h3>Visión</h3>
+      <img class="ilus-mv" src="img/ilus-crecimiento.svg" width="960" height="617" alt="Ilustración: equipo celebrando el crecimiento de la empresa" loading="lazy">
       <p>Ser la consultoría de referencia para las empresas del Bajío por la calidad y la honestidad de nuestro trabajo.</p>
     </div>
   </div>
