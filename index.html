@@ -49,6 +49,10 @@ h2{font-size:var(--head);max-width:16ch}
 .links a:hover{text-decoration:underline;text-underline-offset:4px}
 .bar .btn{min-height:60px}
 .name{background:#fff;display:flex;align-items:flex-end;padding:24px}
+.ilus{background:#fff;display:grid;place-items:center;padding:32px}
+.ilus img{width:100%;height:100%;max-height:100%;object-fit:contain}
+.ilus-calc{display:block;width:100%;max-width:420px;height:auto;margin-top:40px}
+.contact .pic img.ilus-con{aspect-ratio:auto;object-fit:contain;filter:none;max-width:260px;width:100%}
 .name h1 img{width:min(100%,640px);height:auto}
 .photo img.color{filter:none}
 .name h1{font-size:clamp(72px,12.5vw,190px);font-weight:500;letter-spacing:-.05em;line-height:.85}
@@ -172,7 +176,7 @@ td.hl{color:#fff}
 /* CONTACT */
 .contact{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;padding:0 24px}
 .contact .s{grid-column:1/7;font-size:clamp(1.5rem,2.4vw,2.25rem);line-height:1.15;letter-spacing:-.03em;font-weight:500;color:var(--navy)}
-.contact .pic{grid-column:8/10}
+.contact .pic{grid-column:7/10}
 .contact .pic img{width:100%;max-width:170px;aspect-ratio:1;object-fit:cover;filter:grayscale(1)}
 .contact .info{grid-column:10/13;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
 .contact .info p:first-child{font-weight:500}
@@ -204,11 +208,15 @@ footer{margin-top:clamp(80px,12vw,200px);background:var(--navy);color:#fff;min-h
   .links{display:none}
   .bar .btn{padding:0 18px}
   .name{grid-column:1/-1;height:30svh;min-height:180px}
-  .name h1 img{width:min(100%,640px);height:auto}
+  .ilus{background:#fff;display:grid;place-items:center;padding:32px}
+.ilus img{width:100%;height:100%;max-height:100%;object-fit:contain}
+.ilus-calc{display:block;width:100%;max-width:420px;height:auto;margin-top:40px}
+.contact .pic img.ilus-con{aspect-ratio:auto;object-fit:contain;filter:none;max-width:260px;width:100%}
+.name h1 img{width:min(100%,640px);height:auto}
 .photo img.color{filter:none}
 .name h1{font-size:22vw}
   .photo.p-a{grid-column:1/-1;aspect-ratio:4/3}
-  .photo.p-b{display:none}
+  .p-b{display:none}
   .duo{display:contents}
   .say{aspect-ratio:1;font-size:19px;padding:16px}
   .about-top,.contact{grid-template-columns:1fr}
@@ -274,7 +282,7 @@ footer{margin-top:clamp(80px,12vw,200px);background:var(--navy);color:#fff;min-h
 
   <div class="tile name" id="inicio"><h1><img src="img/logo-kairos.png" width="1369" height="608" alt="KAIROS"></h1></div>
   <div class="tile photo p-a shutter"><img class="color" src="img/edificio-kairos.jpg" width="1456" height="720" alt="Edificio de KAIROS Consultoría Estratégica en Salamanca"></div>
-  <div class="tile photo p-b"><img src="https://picsum.photos/id/1067/1600/1000" width="1600" height="1000" alt="Fachada de cristal de un edificio corporativo"></div>
+  <div class="tile ilus p-b"><img src="img/ilus-plan.svg" width="960" height="654" alt="Ilustración: consultora presentando un plan con gráficas de crecimiento"></div>
   <div class="duo">
     <div class="tile say dark">Una consultoría que diagnostica primero y propone después.</div>
     <div class="tile say accent">Kairos es el momento oportuno: llegamos cuando tu empresa más lo necesita.</div>
@@ -372,6 +380,7 @@ footer{margin-top:clamp(80px,12vw,200px);background:var(--navy);color:#fff;min-h
     <div class="intro">
       <h2 id="t-cal" data-r>Arma tu diagnóstico</h2>
       <p data-r style="--d:90ms">Elige los servicios que necesitas y compara el precio por separado contra el Paquete 1 completo.</p>
+      <img class="ilus-calc" data-r style="--d:150ms" src="img/ilus-analisis.svg" width="697" height="410" alt="Ilustración: análisis de datos" loading="lazy">
     </div>
     <div class="picks" data-r style="--d:120ms">
       <label class="pick"><input type="checkbox" data-p="18000"><span>Tecnologías de la información</span><em>$18,000</em></label>
@@ -451,7 +460,7 @@ footer{margin-top:clamp(80px,12vw,200px);background:var(--navy);color:#fff;min-h
   <h2 id="t-con" class="sr">Contacto</h2>
   <div class="contact">
     <p class="s" data-r>Cuéntanos qué necesita tu empresa y te cotizamos a la medida.</p>
-    <div class="pic" data-r style="--d:90ms"><img src="https://picsum.photos/id/1031/400/400?grayscale" width="400" height="400" alt="" loading="lazy"></div>
+    <div class="pic" data-r style="--d:90ms"><img class="ilus-con" src="img/ilus-trato.svg" width="915" height="880" alt="Ilustración: apretón de manos al cerrar un acuerdo" loading="lazy"></div>
     <div class="info" data-r style="--d:150ms">
       <p>¿Listo para empezar?</p>
       <a href="mailto:sdc.kairos@gmail.com">sdc.kairos@gmail.com</a>
