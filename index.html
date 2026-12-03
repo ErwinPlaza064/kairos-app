@@ -84,6 +84,20 @@ h2{font-size:var(--head);max-width:16ch}
 @keyframes shut{to{clip-path:inset(0)}}
 @keyframes settle{from{transform:scale(1.12)}to{transform:scale(1)}}
 
+/* HERO */
+.hero{display:grid;grid-template-columns:5fr 7fr;gap:var(--m);padding:var(--m);min-height:calc(100svh - 76px)}
+.hero-txt{background:#fff;padding:clamp(28px,3.6vw,56px);display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.hero-logo{width:min(100%,300px);height:auto}
+.hero h1{font-size:clamp(2rem,3vw,3.25rem);line-height:1;letter-spacing:-.04em}
+.hero-sub{font-size:var(--lead);line-height:1.35;letter-spacing:-.015em;max-width:34ch;margin-top:24px;color:var(--ink)}
+.hero-acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero-facts{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:12px 32px;font-size:1rem;color:var(--soft)}
+.hero-facts b{color:var(--navy);font-weight:600;font-size:1.25rem;margin-right:4px}
+.hero-pic{position:relative;margin:0;overflow:hidden;min-height:420px}
+.hero-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-pic figcaption{position:absolute;left:0;bottom:0;background:var(--navy);color:#fff;padding:14px 20px;font-size:1rem;font-weight:500}
+.big img.ilus-big{object-fit:contain;filter:none;background:#fff;padding:40px 40px 40px 40px;padding-right:360px}
+
 /* ABOUT */
 .lead{font-size:var(--lead);line-height:1.35;max-width:34ch;letter-spacing:-.015em}
 .about-top{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;padding:0 24px}
@@ -226,6 +240,12 @@ footer{margin-top:clamp(80px,12vw,200px);background:var(--navy);color:#fff;min-h
 .js [data-r].in{opacity:1;transform:none}
 
 @media (max-width:900px){
+  .hero{grid-template-columns:1fr;gap:6px;padding:6px;min-height:0}
+  .hero-txt{padding:28px 20px;gap:28px}
+  .hero-logo{width:min(100%,220px)}
+  .hero-pic{min-height:0;aspect-ratio:4/3}
+  .hero-pic figcaption{font-size:.875rem;padding:10px 14px}
+  .big img.ilus-big{padding:24px}
   .board{grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto auto;gap:6px;padding:6px;min-height:0}
   .top{height:64px}.top.scrolled{height:58px}
   .brand{padding:0 12px 0 14px;gap:10px}.brand img{width:38px;height:38px}
@@ -283,7 +303,7 @@ footer{margin-top:clamp(80px,12vw,200px);background:var(--navy);color:#fff;min-h
   .contact .s,.contact .pic,.contact .info{grid-row:auto}.contact .pic img.ilus-con{max-width:240px}.contact .info{padding:28px 20px}
 }
 @media (max-width:900px){.js [data-r]{opacity:1;transform:none;transition:none}}
-@media (max-width:560px){.top .cta{padding:0 14px;font-size:.9375rem}.burger{padding:0 14px}.brand small{display:none}.cards{grid-template-columns:1fr 1fr}.dist{grid-template-columns:1fr}.pick{padding:0 16px}}
+@media (max-width:560px){.top .cta{padding:0 14px;font-size:.9375rem}.burger{padding:0 18px 0 14px}.brand small{display:none}.cards{grid-template-columns:1fr 1fr}.dist{grid-template-columns:1fr}.pick{padding:0 16px}}
 @media (prefers-reduced-motion:reduce){
   .shutter{animation:none;clip-path:none}.shutter img{animation:none}
   .js [data-r]{opacity:1;transform:none;transition:none}
@@ -312,14 +332,27 @@ footer{margin-top:clamp(80px,12vw,200px);background:var(--navy);color:#fff;min-h
   <button class="burger" type="button" aria-expanded="false" aria-controls="menu"><span aria-hidden="true"></span>Menú</button>
 </div>
 
-<header class="board">
-  <div class="tile name" id="inicio"><h1><img src="img/logo-kairos.png" width="1369" height="608" alt="KAIROS"></h1></div>
-  <div class="tile photo p-a shutter"><img class="color" src="img/edificio-kairos.jpg" width="1456" height="720" alt="Edificio de KAIROS Consultoría Estratégica en Salamanca"></div>
-  <div class="tile ilus p-b"><img src="img/ilus-plan.svg" width="960" height="654" alt="Ilustración: consultora presentando un plan con gráficas de crecimiento"></div>
-  <div class="duo">
-    <div class="tile say dark">Una consultoría que diagnostica primero y propone después.</div>
-    <div class="tile say accent">Kairos es el momento oportuno: llegamos cuando tu empresa más lo necesita.</div>
+<header class="hero" id="inicio">
+  <div class="hero-txt">
+    <img class="hero-logo" src="img/logo-kairos.png" width="1369" height="608" alt="KAIROS">
+    <div class="hero-main">
+      <h1>Diagnóstico primero, plan después.</h1>
+      <p class="hero-sub">Kairos es el momento oportuno: acompañamos a las pymes de Salamanca y el corredor industrial a ordenar su operación con método.</p>
+      <div class="hero-acts">
+        <a class="btn" href="#paquetes">Ver paquetes</a>
+        <a class="btn dark" href="https://www.canva.com/design/DAHchR2I9Uw/Z-yymyk_y8Sdvnx1JEuiTw/view" target="_blank" rel="noopener">Ver el dossier</a>
+      </div>
+    </div>
+    <ul class="hero-facts">
+      <li><b>5</b> especialidades</li>
+      <li><b>4 a 6</b> semanas por diagnóstico</li>
+      <li><b>11 a 250</b> colaboradores</li>
+    </ul>
   </div>
+  <figure class="hero-pic shutter">
+    <img src="img/edificio-kairos.jpg" width="1456" height="720" alt="Edificio de KAIROS Consultoría Estratégica en Salamanca">
+    <figcaption>Nuestra oficina · Juana de Arco 108, Salamanca, Gto.</figcaption>
+  </figure>
 </header>
 
 <main>
@@ -331,7 +364,7 @@ footer{margin-top:clamp(80px,12vw,200px);background:var(--navy);color:#fff;min-h
   </div>
   <div class="about-mid">
     <div class="big" data-r>
-      <img src="https://picsum.photos/id/1031/1600/1000" width="1600" height="1000" alt="Sala de juntas con mesa larga y ventanales" loading="lazy">
+      <img class="ilus-big" src="img/ilus-plan.svg" width="960" height="654" alt="Ilustración: consultor presentando un plan con gráficas de crecimiento" loading="lazy">
       <p>Tecnología, clima laboral, administración, dirección y proyectos: cada especialidad aporta su metodología y todas trabajan bajo una misma ruta de entrega.</p>
     </div>
     <div class="facts" data-r style="--d:120ms">
