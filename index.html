@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KAIROS · Consultoría empresarial</title>
-<meta name="description" content="KAIROS reúne cinco firmas de consultoría para diagnosticar, ordenar y acompañar a tu empresa en el momento oportuno.">
+<meta name="description" content="KAIROS es una consultoría que ayuda a diagnosticar, ordenar y acompañar a tu empresa en el momento oportuno.">
 <link rel="preconnect" href="https://api.fontshare.com">
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap" rel="stylesheet">
@@ -75,6 +75,19 @@ h2{font-size:var(--head);max-width:16ch}
 .fieldmap .dot{fill:var(--brass)}
 .kv{display:grid;grid-template-columns:1fr 1fr;gap:16px 24px;padding:16px 16px 0;font-size:var(--small)}
 .kv b{display:block;font-size:1.0625rem;font-weight:600;color:var(--navy)}
+
+/* QUIENES SOMOS */
+.carta{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;padding:0 24px}
+.carta h2{grid-column:1/6}
+.carta .txt{grid-column:6/13;display:grid;gap:1.2em;max-width:60ch}
+.dist{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--m);padding:0 var(--m);margin-top:72px}
+.dist h3{grid-column:1/-1;font-size:clamp(1.5rem,2.6vw,2.5rem);padding:0 16px 8px}
+.dist>div{padding:24px 20px 32px;min-height:220px;font-size:1.0625rem;line-height:1.4}
+.dist h4{display:block;font-size:1.375rem;font-weight:600;letter-spacing:-.02em;line-height:1.1;margin-bottom:12px}
+.d1{background:var(--navy);color:#fff}.d2{background:var(--sky);color:var(--ink)}.d3{background:var(--blue);color:#fff}.d4{background:#fff}
+.d2 h4,.d4 h4{color:var(--navy)}
+.firma{display:grid;gap:1.2em;justify-items:start;padding:56px 24px 0;margin-left:calc(5/12*100%);max-width:calc(7/12*100% + 0px)}
+.firma p{max-width:60ch}
 
 /* MISION VISION */
 .mv{display:grid;grid-template-columns:5fr 7fr;min-height:70svh}
@@ -190,10 +203,14 @@ footer{margin-top:clamp(80px,12vw,200px);background:var(--navy);color:#fff;min-h
   .big,.facts{grid-column:1/-1}
   .big p{position:static;width:auto;padding:16px 16px 12px;background:none}
   .fieldmap{min-height:200px}
+  .carta{grid-template-columns:1fr}.carta h2,.carta .txt{grid-column:1/-1}
+  .dist{grid-template-columns:1fr 1fr;gap:6px;padding:0 6px;margin-top:48px}
+  .dist>div{min-height:0}
+  .firma{margin-left:0;max-width:none;padding:40px 16px 0}
   .mv,.pk{grid-template-columns:1fr;min-height:0}
   .mv>div{min-height:50svh}.mv p{max-width:44ch}
-  .pk>div{min-height:70svh}
-  .pk .price{margin-top:auto}.pk h3{white-space:normal}
+  .pk>div{min-height:0;padding:48px 20px}
+  .pk .price{margin-top:16px}.pk h3{white-space:normal}
   .pk .inc{margin-top:0}
   table,thead,tbody,tr,th,td{display:block;width:100%}
   table{width:calc(100% - 12px);margin:0 6px}
@@ -210,9 +227,11 @@ footer{margin-top:clamp(80px,12vw,200px);background:var(--navy);color:#fff;min-h
   .wall{grid-template-columns:1fr 1fr;gap:6px;padding:0 6px}
   .cell b{font-size:17vw}.cell b.long{font-size:9.5vw}
   .fcols{grid-template-columns:1fr 1fr;gap:32px 24px}
-  footer{padding:32px 6px 20px}
+  footer{padding:32px 6px 20px;min-height:0;grid-template-rows:auto 14svh auto}.word{margin-top:0}
   .contact .pic img{max-width:96px}
 }
+@media (max-width:900px){.js [data-r]{opacity:1;transform:none;transition:none}}
+@media (max-width:560px){.dist{grid-template-columns:1fr}.pick{padding:0 16px}}
 @media (prefers-reduced-motion:reduce){
   .shutter{animation:none;clip-path:none}.shutter img{animation:none}
   .js [data-r]{opacity:1;transform:none;transition:none}
@@ -229,11 +248,11 @@ footer{margin-top:clamp(80px,12vw,200px);background:var(--navy);color:#fff;min-h
       <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="#fff" stroke-width="2"/><path d="M16 3l3 10 10 3-10 3-3 10-3-10L3 16l10-3z" fill="#d6a649"/></svg>
     </a>
     <nav class="tile links" aria-label="Principal">
-      <a href="#nosotros">Nosotros</a>
+      <a href="#quienes">Quiénes somos</a>
       <a href="#servicios">Servicios</a>
       <a href="#paquetes">Paquetes</a>
       <a href="#videos">Videos</a>
-      <a href="#firmas">Firmas</a>
+      <a href="#firmas">Equipo</a>
     </nav>
     <a class="btn" href="#contacto">Contáctanos</a>
   </div>
@@ -242,7 +261,7 @@ footer{margin-top:clamp(80px,12vw,200px);background:var(--navy);color:#fff;min-h
   <div class="tile photo p-a shutter"><img src="https://picsum.photos/id/1048/1600/1000" width="1600" height="1000" alt="Edificio de oficinas visto desde abajo"></div>
   <div class="tile photo p-b"><img src="https://picsum.photos/id/1067/1600/1000" width="1600" height="1000" alt="Fachada de cristal de un edificio corporativo"></div>
   <div class="duo">
-    <div class="tile say dark">Cinco firmas, un solo equipo de consultoría para tu empresa.</div>
+    <div class="tile say dark">Una consultoría que diagnostica primero y propone después.</div>
     <div class="tile say accent">Kairos es el momento oportuno: llegamos cuando tu empresa más lo necesita.</div>
   </div>
 </header>
@@ -252,25 +271,49 @@ footer{margin-top:clamp(80px,12vw,200px);background:var(--navy);color:#fff;min-h
 <section class="sec" id="nosotros" aria-labelledby="t-nos">
   <div class="about-top">
     <h2 id="t-nos" data-r>El momento oportuno</h2>
-    <p class="lead" data-r style="--d:90ms">En griego antiguo, kairós es el instante justo para actuar. Reunimos cinco consultorías para diagnosticar, ordenar y acompañar a las empresas que quieren crecer con método.</p>
+    <p class="lead" data-r style="--d:90ms">En griego antiguo, kairós es el instante justo para actuar. Somos una consultoría que diagnostica, ordena y acompaña a las empresas que quieren crecer con método.</p>
   </div>
   <div class="about-mid">
     <div class="big" data-r>
       <img src="https://picsum.photos/id/1031/1600/1000" width="1600" height="1000" alt="Sala de juntas con mesa larga y ventanales" loading="lazy">
-      <p>Tecnología, clima laboral, administración, dirección y proyectos: cada firma aporta su especialidad y trabajamos bajo una misma metodología de entrega.</p>
+      <p>Tecnología, clima laboral, administración, dirección y proyectos: cada especialidad aporta su metodología y todas trabajan bajo una misma ruta de entrega.</p>
     </div>
     <div class="facts" data-r style="--d:120ms">
       <div class="fieldmap">
         <svg viewBox="0 0 200 140" aria-hidden="true"><path d="M20 70 60 20l50 10 40-14 30 40-14 40-40 28-50-8-36-20z"/><circle class="dot" cx="104" cy="70" r="9" style="fill:#d6a649"/></svg>
-        <span>León, Guanajuato · Bajío, México</span>
+        <span>Salamanca, Guanajuato · México</span>
       </div>
       <div class="kv">
-        <div><b>5</b>firmas asociadas</div>
+        <div><b>5</b>especialidades</div>
         <div><b>4 a 6 semanas</b>por diagnóstico</div>
         <div><b>MXN</b>cotización en pesos</div>
         <div><b>6 meses</b>contrato de iguala</div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ========== QUIENES SOMOS (carta de presentación) ========== -->
+<section class="sec" id="quienes" aria-labelledby="t-qs">
+  <div class="carta">
+    <h2 id="t-qs" data-r>Quiénes somos</h2>
+    <div class="txt" data-r style="--d:90ms">
+      <p>En KAIROS acompañamos a pequeñas y medianas empresas en el análisis y fortalecimiento de su operación gerencial, administrativa, humana y tecnológica. Trabajamos con organizaciones que buscan ordenar procesos, clarificar funciones, fortalecer el clima laboral o dar seguimiento puntual a proyectos clave.</p>
+      <p>A diferencia de contratar cinco proveedores aislados, este portafolio reúne en un solo espacio el servicio principal de las cinco personas consultoras que integramos KAIROS. Cada especialidad conserva su propia metodología, herramientas y alcances, pero se articula bajo una visión coordinada para resolver lo que tu empresa realmente necesita.</p>
+      <p>Nuestra propuesta está enfocada en empresas de 11 a 250 colaboradores de los sectores industrial, comercial y de servicios, en Salamanca y los municipios del corredor industrial de Guanajuato. Siempre recomendamos iniciar con un diagnóstico que permita detectar la raíz del reto antes de definir cualquier intervención.</p>
+    </div>
+  </div>
+  <div class="dist">
+    <h3 data-r>¿Qué distingue esta oferta?</h3>
+    <div class="d1" data-r><h4>Punto de partida diagnóstico</h4><p>El cliente no compra una metodología genérica: se identifica el problema antes de proponer la intervención.</p></div>
+    <div class="d2" data-r style="--d:70ms"><h4>Especialidades conectadas</h4><p>Administración, capital humano, proyectos y tecnología pueden coordinarse en un mismo plan de trabajo.</p></div>
+    <div class="d3" data-r style="--d:140ms"><h4>Trabajo verificable</h4><p>Cada servicio tiene alcance, tiempo y entregables documentados.</p></div>
+    <div class="d4" data-r style="--d:210ms"><h4>Información completa</h4><p>El catálogo general resume la oferta; los Books individuales contienen el detalle de cada especialidad.</p></div>
+  </div>
+  <div class="firma" data-r>
+    <p>Te invitamos a revisar el Dossier de Servicios de Consultoría para conocer a detalle cómo trabajamos y qué entregables obtienes en cada etapa. Si deseas que conversemos sobre algún reto actual de tu empresa, con gusto agendamos una breve revisión inicial sin compromiso.</p>
+    <p><b>Cordialmente, Equipo KAIROS</b><br>Consultoría Estratégica KAIROS</p>
+    <a class="btn dark" href="https://www.canva.com/design/DAHchR2I9Uw/Z-yymyk_y8Sdvnx1JEuiTw/view" target="_blank" rel="noopener">Ver el dossier completo</a>
   </div>
 </section>
 
@@ -294,14 +337,14 @@ footer{margin-top:clamp(80px,12vw,200px);background:var(--navy);color:#fff;min-h
   <div data-r>
   <table>
     <thead><tr>
-      <th>Servicio principal</th><th>Firma</th><th>Costo operativo mensual</th><th class="hl">Honorario (proyecto)</th>
+      <th>Servicio principal</th><th>Consultor</th><th>Costo operativo mensual</th><th class="hl">Honorario (proyecto)</th>
     </tr></thead>
     <tbody>
-      <tr><td>Gestión en Tecnologías de la Información</td><td data-l="Firma">CORONA2</td><td data-l="Costo operativo">$5,500 – $9,500 MXN</td><td class="hl" data-l="Honorario">$18,000 – $48,000 MXN</td></tr>
-      <tr><td>Diagnóstico de Clima Laboral</td><td data-l="Firma">AOMY</td><td data-l="Costo operativo">$4,000 – $7,500 MXN</td><td class="hl" data-l="Honorario">$24,000 – $45,000 MXN</td></tr>
-      <tr><td>Diagnóstico Administrativo Empresarial</td><td data-l="Firma">YoguR</td><td data-l="Costo operativo">$4,000 – $7,000 MXN</td><td class="hl" data-l="Honorario">$22,000 – $42,000 MXN</td></tr>
-      <tr><td>Diagnóstico Gerencial y Operativo</td><td data-l="Firma">HG</td><td data-l="Costo operativo">$6,000 – $11,000 MXN</td><td class="hl" data-l="Honorario">$35,000 – $75,000 MXN</td></tr>
-      <tr><td>Coordinación Integral de Proyectos</td><td data-l="Firma">DanFlor</td><td data-l="Costo operativo">$4,000 – $7,500 MXN</td><td class="hl" data-l="Honorario">$25,000 – $55,000 MXN</td></tr>
+      <tr><td>Gestión en Tecnologías de la Información</td><td data-l="Consultor">CORONA2</td><td data-l="Costo operativo">$5,500 – $9,500 MXN</td><td class="hl" data-l="Honorario">$18,000 – $48,000 MXN</td></tr>
+      <tr><td>Diagnóstico de Clima Laboral</td><td data-l="Consultor">AOMY</td><td data-l="Costo operativo">$4,000 – $7,500 MXN</td><td class="hl" data-l="Honorario">$24,000 – $45,000 MXN</td></tr>
+      <tr><td>Diagnóstico Administrativo Empresarial</td><td data-l="Consultor">YoguR</td><td data-l="Costo operativo">$4,000 – $7,000 MXN</td><td class="hl" data-l="Honorario">$22,000 – $42,000 MXN</td></tr>
+      <tr><td>Diagnóstico Gerencial y Operativo</td><td data-l="Consultor">HG</td><td data-l="Costo operativo">$6,000 – $11,000 MXN</td><td class="hl" data-l="Honorario">$35,000 – $75,000 MXN</td></tr>
+      <tr><td>Coordinación Integral de Proyectos</td><td data-l="Consultor">DanFlor</td><td data-l="Costo operativo">$4,000 – $7,500 MXN</td><td class="hl" data-l="Honorario">$25,000 – $55,000 MXN</td></tr>
     </tbody>
   </table>
   </div>
@@ -351,7 +394,7 @@ footer{margin-top:clamp(80px,12vw,200px);background:var(--navy);color:#fff;min-h
     <div class="p3" data-r style="--d:180ms">
       <h3>Iguala mensual</h3>
       <p class="who">Para mantener la mejora continua mes con mes.</p>
-      <p class="inc">Soporte e intervenciones mensuales programadas de las cinco firmas. Descuento de 15% sobre la referencia por recurrencia.</p>
+      <p class="inc">Soporte e intervenciones mensuales programadas de las cinco especialidades. Descuento de 15% sobre la referencia por recurrencia.</p>
       <p class="price">$48,500<small>MXN / mes + IVA</small></p>
       <p class="pay">Pago mensual anticipado. Contrato mínimo sugerido: 6 meses.</p>
       <a class="btn" href="#contacto">Cotizar paquete</a>
@@ -375,9 +418,9 @@ footer{margin-top:clamp(80px,12vw,200px);background:var(--navy);color:#fff;min-h
   </div>
 </section>
 
-<!-- ========== FIRMAS ========== -->
+<!-- ========== EQUIPO ========== -->
 <section class="sec" id="firmas" aria-labelledby="t-fir">
-  <div class="tbl-head" style="margin-bottom:0"><h2 id="t-fir" data-r>Las cinco firmas</h2></div>
+  <div class="tbl-head" style="margin-bottom:0"><h2 id="t-fir" data-r>Nuestras cinco especialidades</h2></div>
   <div class="wall">
     <a class="cell c1" href="#servicios" data-r><b class="long">CORONA2</b><span>Tecnologías de la información</span></a>
     <a class="cell c2" href="#servicios" data-r style="--d:60ms"><b>AOMY</b><span>Clima laboral</span></a>
@@ -398,9 +441,10 @@ footer{margin-top:clamp(80px,12vw,200px);background:var(--navy);color:#fff;min-h
     <div class="pic" data-r style="--d:90ms"><img src="https://picsum.photos/id/1025/400/400" width="400" height="400" alt="" loading="lazy"></div>
     <div class="info" data-r style="--d:150ms">
       <p>¿Listo para empezar?</p>
-      <a href="mailto:contacto@kairos.example">contacto@kairos.example</a>
-      <a href="https://wa.me/520000000000" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
-      <p class="meta">León, Gto. · Respondemos en menos de 24 horas</p>
+      <a href="tel:+524641555074">464 155 5074</a>
+      <a href="https://wa.me/524641555074" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+      <a href="https://www.facebook.com/share/1CgBPfPB18/" target="_blank" rel="noopener">Síguenos en Facebook</a>
+      <p class="meta">Juana de Arco 108, col. Buganvilias, C.P. 36724, Salamanca, Guanajuato</p>
     </div>
   </div>
 
@@ -416,10 +460,10 @@ footer{margin-top:clamp(80px,12vw,200px);background:var(--navy);color:#fff;min-h
 
 <footer>
   <div class="fcols">
-    <ul><li>KAIROS</li><li>Consultoría empresarial</li><li>León, Guanajuato</li></ul>
-    <ul><li>Navegar</li><li><a href="#nosotros">Nosotros</a></li><li><a href="#servicios">Servicios</a></li><li><a href="#paquetes">Paquetes</a></li></ul>
-    <ul><li>Redes</li><li><a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a></li></ul>
-    <ul><li>Contacto</li><li><a href="mailto:contacto@kairos.example">contacto@kairos.example</a></li><li>Lunes a viernes</li><li>9:00 a 18:00</li></ul>
+    <ul><li>KAIROS</li><li>Consultoría empresarial</li><li>Juana de Arco 108, col. Buganvilias</li><li>36724 Salamanca, Guanajuato</li></ul>
+    <ul><li>Navegar</li><li><a href="#quienes">Quiénes somos</a></li><li><a href="#servicios">Servicios</a></li><li><a href="#paquetes">Paquetes</a></li></ul>
+    <ul><li>En línea</li><li><a href="https://www.facebook.com/share/1CgBPfPB18/" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.canva.com/design/DAHchR2I9Uw/Z-yymyk_y8Sdvnx1JEuiTw/view" target="_blank" rel="noopener">Dossier de servicios</a></li></ul>
+    <ul><li>Contacto</li><li><a href="tel:+524641555074">464 155 5074</a></li><li><a href="https://wa.me/524641555074" target="_blank" rel="noopener">WhatsApp</a></li></ul>
   </div>
   <div></div>
   <div>
@@ -433,7 +477,7 @@ footer{margin-top:clamp(80px,12vw,200px);background:var(--navy);color:#fff;min-h
   // Entradas al hacer scroll
   var els=document.querySelectorAll('[data-r]');
   if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:0,rootMargin:"0px 0px 12% 0px"});
     els.forEach(function(el){io.observe(el)});
   }else els.forEach(function(el){el.classList.add('in')});
 
