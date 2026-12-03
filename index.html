@@ -147,6 +147,16 @@ td.hl{color:#fff}
 .play{width:64px;height:64px;border-radius:50%;background:var(--brass);display:grid;place-items:center;flex:none;transition:transform .2s var(--ease)}
 .vid:hover .play{transform:scale(1.1)}
 
+/* CARDS */
+.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--m);padding:0 var(--m);margin-top:48px;align-items:stretch}
+.card{display:flex;align-items:center;justify-content:center;background:#fff;padding:12px;transition:transform .3s var(--ease),background .2s}
+.card img{width:100%;height:auto;object-fit:contain}
+.card:hover{transform:translateY(-6px);background:var(--sky)}
+.dossier{display:flex;align-items:center;gap:32px;margin:var(--m) var(--m) 0;background:var(--navy);color:#fff;text-decoration:none;padding:32px 24px;transition:background .2s}
+.dossier:hover{background:var(--blue)}
+.dossier b{font-size:clamp(3rem,7vw,6.5rem);font-weight:600;letter-spacing:-.05em;line-height:1}
+.dossier span{font-size:var(--lead);font-weight:500;letter-spacing:-.02em}
+
 /* WALL */
 .wall{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--m);padding:0 var(--m);margin-top:48px}
 .cell{aspect-ratio:1;position:relative;display:grid;place-items:center;overflow:hidden;text-decoration:none;transition:transform .3s var(--ease)}
@@ -225,13 +235,14 @@ footer{margin-top:clamp(80px,12vw,200px);background:var(--navy);color:#fff;min-h
   .calc .intro,.picks{grid-column:1/-1}
   .vids{grid-template-columns:1fr}
   .wall{grid-template-columns:1fr 1fr;gap:6px;padding:0 6px}
+  .cards{grid-template-columns:repeat(3,1fr);gap:6px;padding:0 6px}.dossier{margin:6px 6px 0;gap:20px;padding:24px 16px}
   .cell b{font-size:17vw}.cell b.long{font-size:9.5vw}
   .fcols{grid-template-columns:1fr 1fr;gap:32px 24px}
   footer{padding:32px 6px 20px;min-height:0;grid-template-rows:auto 14svh auto}.word{margin-top:0}
   .contact .pic img{max-width:96px}
 }
 @media (max-width:900px){.js [data-r]{opacity:1;transform:none;transition:none}}
-@media (max-width:560px){.dist{grid-template-columns:1fr}.pick{padding:0 16px}}
+@media (max-width:560px){.cards{grid-template-columns:1fr 1fr}.dist{grid-template-columns:1fr}.pick{padding:0 16px}}
 @media (prefers-reduced-motion:reduce){
   .shutter{animation:none;clip-path:none}.shutter img{animation:none}
   .js [data-r]{opacity:1;transform:none;transition:none}
@@ -408,7 +419,7 @@ footer{margin-top:clamp(80px,12vw,200px);background:var(--navy);color:#fff;min-h
   <!-- Para cambiar un video: pega el ID de YouTube en data-yt (ej. data-yt="dQw4w9WgXcQ") -->
   <div class="vids">
     <div class="vid" data-r data-yt="">
-      <img src="https://picsum.photos/id/1062/1600/900" width="1600" height="900" alt="" loading="lazy">
+      <img src="https://picsum.photos/id/1048/1600/900" width="1600" height="900" alt="" loading="lazy">
       <button type="button"><b>Quiénes somos y cómo trabajamos</b><span class="play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M5 3l14 8-14 8z" fill="#101826"/></svg></span></button>
     </div>
     <div class="vid" data-r style="--d:90ms" data-yt="">
@@ -420,17 +431,15 @@ footer{margin-top:clamp(80px,12vw,200px);background:var(--navy);color:#fff;min-h
 
 <!-- ========== EQUIPO ========== -->
 <section class="sec" id="firmas" aria-labelledby="t-fir">
-  <div class="tbl-head" style="margin-bottom:0"><h2 id="t-fir" data-r>Nuestras cinco especialidades</h2><p class="lead" data-r style="--d:90ms;margin-top:24px">Toca cada nombre para ver la ficha de su consultor en el dossier.</p></div>
-  <div class="wall">
-    <a class="cell c1" href="https://www.canva.com/design/DAHchR2I9Uw/Z-yymyk_y8Sdvnx1JEuiTw/view#14" target="_blank" rel="noopener" aria-label="CORONA2, ver su ficha en el dossier" data-r><b class="long">CORONA2</b><span>Tecnologías de la información</span></a>
-    <a class="cell c2" href="https://www.canva.com/design/DAHchR2I9Uw/Z-yymyk_y8Sdvnx1JEuiTw/view#11" target="_blank" rel="noopener" aria-label="AOMY, ver su ficha en el dossier" data-r style="--d:60ms"><b>AOMY</b><span>Clima laboral</span></a>
-    <div class="cell" data-r style="--d:120ms"><img src="https://picsum.photos/id/1005/800/800" width="800" height="800" alt="Equipo de trabajo conversando" loading="lazy"></div>
-    <a class="cell c3" href="https://www.canva.com/design/DAHchR2I9Uw/Z-yymyk_y8Sdvnx1JEuiTw/view#12" target="_blank" rel="noopener" aria-label="YoguR, ver su ficha en el dossier" data-r style="--d:180ms"><b>YoguR</b><span>Administración</span></a>
-    <div class="cell" data-r><img src="https://picsum.photos/id/1011/800/800" width="800" height="800" alt="Persona escribiendo en una libreta" loading="lazy"></div>
-    <a class="cell c4" href="https://www.canva.com/design/DAHchR2I9Uw/Z-yymyk_y8Sdvnx1JEuiTw/view#10" target="_blank" rel="noopener" aria-label="HG, ver su ficha en el dossier" data-r style="--d:60ms"><b>HG</b><span>Gerencial y operativo</span></a>
-    <a class="cell c5" href="https://www.canva.com/design/DAHchR2I9Uw/Z-yymyk_y8Sdvnx1JEuiTw/view#13" target="_blank" rel="noopener" aria-label="DanFlor, ver su ficha en el dossier" data-r style="--d:120ms"><b>DanFlor</b><span>Coordinación de proyectos</span></a>
-    <a class="cell c1" href="https://www.canva.com/design/DAHchR2I9Uw/Z-yymyk_y8Sdvnx1JEuiTw/view" target="_blank" rel="noopener" aria-label="Ver el dossier completo" data-r style="--d:180ms"><b>360°</b><span>Ver el dossier completo</span></a>
+  <div class="tbl-head" style="margin-bottom:0"><h2 id="t-fir" data-r>Nuestras cinco especialidades</h2><p class="lead" data-r style="--d:90ms;margin-top:24px">Toca cada tarjeta para ver la ficha de su consultor en el dossier.</p></div>
+  <div class="cards">
+    <a class="card" href="https://www.canva.com/design/DAHchR2I9Uw/Z-yymyk_y8Sdvnx1JEuiTw/view#10" target="_blank" rel="noopener" aria-label="HG, Gerente General: ver su ficha en el dossier" data-r style="--d:0ms"><img src="img/hg.png" width="429" height="636" alt="Tarjeta de HG, Gerente General" loading="lazy"></a>
+    <a class="card" href="https://www.canva.com/design/DAHchR2I9Uw/Z-yymyk_y8Sdvnx1JEuiTw/view#11" target="_blank" rel="noopener" aria-label="AOMY, Coordinadora en Recursos Humanos: ver su ficha en el dossier" data-r style="--d:70ms"><img src="img/aomy.png" width="429" height="605" alt="Tarjeta de AOMY, Coordinadora en Recursos Humanos" loading="lazy"></a>
+    <a class="card" href="https://www.canva.com/design/DAHchR2I9Uw/Z-yymyk_y8Sdvnx1JEuiTw/view#12" target="_blank" rel="noopener" aria-label="YoguR, Coordinadora en Administración: ver su ficha en el dossier" data-r style="--d:140ms"><img src="img/yogur.png" width="457" height="633" alt="Tarjeta de YoguR, Coordinadora en Administración" loading="lazy"></a>
+    <a class="card" href="https://www.canva.com/design/DAHchR2I9Uw/Z-yymyk_y8Sdvnx1JEuiTw/view#13" target="_blank" rel="noopener" aria-label="DanFlor, Coordinadora de Proyectos: ver su ficha en el dossier" data-r style="--d:210ms"><img src="img/danflor.png" width="435" height="619" alt="Tarjeta de DanFlor, Coordinadora de Proyectos" loading="lazy"></a>
+    <a class="card" href="https://www.canva.com/design/DAHchR2I9Uw/Z-yymyk_y8Sdvnx1JEuiTw/view#14" target="_blank" rel="noopener" aria-label="CORONA2, Coordinador de Mantenimiento y Seguridad: ver su ficha en el dossier" data-r style="--d:280ms"><img src="img/corona2.png" width="437" height="649" alt="Tarjeta de CORONA2, Coordinador de Mantenimiento y Seguridad" loading="lazy"></a>
   </div>
+  <a class="dossier" href="https://www.canva.com/design/DAHchR2I9Uw/Z-yymyk_y8Sdvnx1JEuiTw/view" target="_blank" rel="noopener" data-r><b>360°</b><span>Ver el dossier completo de KAIROS</span></a>
 </section>
 
 <!-- ========== CONTACTO ========== -->
@@ -438,7 +447,7 @@ footer{margin-top:clamp(80px,12vw,200px);background:var(--navy);color:#fff;min-h
   <h2 id="t-con" class="sr">Contacto</h2>
   <div class="contact">
     <p class="s" data-r>Cuéntanos qué necesita tu empresa y te cotizamos a la medida.</p>
-    <div class="pic" data-r style="--d:90ms"><img src="https://picsum.photos/id/1025/400/400" width="400" height="400" alt="" loading="lazy"></div>
+    <div class="pic" data-r style="--d:90ms"><img src="https://picsum.photos/id/1031/400/400?grayscale" width="400" height="400" alt="" loading="lazy"></div>
     <div class="info" data-r style="--d:150ms">
       <p>¿Listo para empezar?</p>
       <a href="mailto:sdc.kairos@gmail.com">sdc.kairos@gmail.com</a>
