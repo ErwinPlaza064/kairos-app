@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KAIROS · Consultoría empresarial</title>
+<meta name="description" content="KAIROS reúne cinco firmas de consultoría para diagnosticar, ordenar y acompañar a tu empresa en el momento oportuno.">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{
+  --paper:#eef1f5; --paper-2:#e2e7ee; --ink:#101826; --soft:#46546a;
+  --navy:#14284b; --blue:#2c4a7c; --sky:#c9d6ea; --brass:#d6a649;
+  --m:8px; --r:0px;
+  --small:clamp(.8125rem,.79rem + .1vw,.875rem);
+  --body:clamp(1.0625rem,1rem + .25vw,1.1875rem);
+  --lead:clamp(1.25rem,1.1rem + .7vw,1.625rem);
+  --head:clamp(2rem,1.3rem + 3.2vw,4rem);
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:400 var(--body)/1.5 "Switzer",system-ui,sans-serif;letter-spacing:-.005em;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+img,svg,iframe{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+::selection{background:var(--brass);color:var(--ink)}
+h1,h2,h3{font-weight:600;letter-spacing:-.04em;line-height:.95;color:var(--navy)}
+h2{font-size:var(--head);max-width:16ch}
+.wrap{padding:0 var(--m)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sec{padding:clamp(80px,12vw,200px) 0 0}
+.pad{padding-left:24px;padding-right:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;background:var(--brass);color:var(--ink);font-weight:500;text-decoration:none;border:0;cursor:pointer;font:inherit;font-weight:500;transition:transform .2s var(--ease),background .2s}
+.btn:hover{transform:translateY(-2px);background:#e3b658}
+.btn:active{transform:translateY(0)}
+.btn.dark{background:var(--navy);color:#fff}
+.btn.dark:hover{background:var(--blue)}
+
+/* HERO BOARD */
+.board{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:60px minmax(300px,1fr) minmax(300px,1fr);gap:var(--m);padding:var(--m);min-height:100svh}
+.tile{position:relative;overflow:hidden;border-radius:var(--r)}
+.bar{grid-column:1/-1;display:grid;grid-template-columns:60px 1fr auto;gap:var(--m)}
+.logo{background:var(--navy);display:grid;place-items:center}
+.links{background:var(--paper-2);display:flex;align-items:center;gap:clamp(14px,2.4vw,40px);padding:0 24px;font-size:var(--small);font-weight:500;overflow:hidden}
+.links a{text-decoration:none;white-space:nowrap}
+.links a:hover{text-decoration:underline;text-underline-offset:4px}
+.bar .btn{min-height:60px}
+.name{background:#fff;display:flex;align-items:flex-end;padding:24px}
+.name h1{font-size:clamp(72px,12.5vw,190px);font-weight:500;letter-spacing:-.05em;line-height:.85}
+.photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+.say{padding:24px;font-size:24px;line-height:1.2;letter-spacing:-.02em;font-weight:500}
+.say.dark{background:var(--navy);color:#fff}
+.say.accent{background:var(--brass);color:var(--ink)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:var(--m)}
+.shutter{clip-path:inset(0 0 100% 0);animation:shut 1.1s .15s var(--ease) forwards}
+.shutter img{animation:settle 1.4s .15s var(--ease) both}
+@keyframes shut{to{clip-path:inset(0)}}
+@keyframes settle{from{transform:scale(1.12)}to{transform:scale(1)}}
+
+/* ABOUT */
+.lead{font-size:var(--lead);line-height:1.35;max-width:34ch;letter-spacing:-.015em}
+.about-top{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;padding:0 24px}
+.about-top h2{grid-column:1/7}
+.about-top .lead{grid-column:7/13;align-self:end}
+.about-mid{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--m);padding:0 var(--m);margin-top:72px}
+.big{grid-column:1/9;position:relative}
+.big img{width:100%;aspect-ratio:16/10;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+.big p{position:absolute;top:0;right:0;width:320px;background:var(--paper);padding:20px;font-size:1rem}
+.facts{grid-column:9/13;display:flex;flex-direction:column;gap:var(--m)}
+.fieldmap{background:var(--navy);color:#fff;min-height:240px;flex:1;padding:20px;display:flex;flex-direction:column;justify-content:space-between}
+.fieldmap svg{width:100%;max-width:200px;fill:var(--blue)}
+.fieldmap .dot{fill:var(--brass)}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:16px 24px;padding:16px 16px 0;font-size:var(--small)}
+.kv b{display:block;font-size:1.0625rem;font-weight:600;color:var(--navy)}
+
+/* MISION VISION */
+.mv{display:grid;grid-template-columns:5fr 7fr;min-height:70svh}
+.mv>div{padding:40px 24px;display:flex;flex-direction:column;justify-content:space-between;gap:48px}
+.mv h3{font-size:clamp(2rem,5vw,5rem)}
+.mv p{font-size:var(--lead);line-height:1.35;max-width:28ch;letter-spacing:-.015em}
+.mv .a{background:var(--navy);color:#fff}.mv .a h3{color:#fff}
+.mv .b{background:var(--sky)}
+
+/* TABLE */
+.tbl-head{padding:0 24px;margin-bottom:48px}
+table{width:calc(100% - 2*var(--m));margin:0 var(--m);border-collapse:collapse;font-size:1.0625rem}
+th,td{text-align:left;padding:0 20px;height:72px;vertical-align:middle}
+th{font-weight:600;height:56px;color:var(--navy)}
+tbody tr:nth-child(odd){background:var(--paper-2)}
+td:first-child{font-size:1.375rem;font-weight:500;letter-spacing:-.02em;color:var(--navy);width:30%}
+td small{display:block;font-size:var(--small);color:var(--soft)}
+.hl{background:var(--navy)!important;color:#fff}
+th.hl{color:#fff;height:80px;vertical-align:bottom;padding-bottom:12px}
+td.hl{color:#fff}
+.note{padding:20px 24px 0;font-size:var(--small);color:var(--soft);max-width:70ch}
+
+/* CALC */
+.calc{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--m);padding:0 var(--m)}
+.calc .intro{grid-column:1/6;padding:0 16px}
+.calc .intro p{margin-top:24px;max-width:36ch}
+.picks{grid-column:6/13;display:flex;flex-direction:column;gap:var(--m)}
+.pick{display:flex;align-items:center;gap:16px;background:#fff;min-height:64px;padding:0 20px;cursor:pointer;transition:background .2s}
+.pick:hover{background:var(--sky)}
+.pick input{width:22px;height:22px;accent-color:var(--navy);flex:none}
+.pick span{font-size:1.25rem;font-weight:500;letter-spacing:-.02em;flex:1;color:var(--navy)}
+.pick em{font-style:normal;color:var(--soft)}
+.sum{background:var(--navy);color:#fff;padding:24px;display:grid;grid-template-columns:1fr auto;gap:8px 24px;align-items:end}
+.sum .row{grid-column:1/-1;display:flex;justify-content:space-between;font-size:1.0625rem}
+.sum .tot{font-size:clamp(2.5rem,5vw,4.5rem);font-weight:600;letter-spacing:-.04em;line-height:1}
+.sum .save{color:var(--brass);font-weight:500;text-align:right}
+
+/* PACKAGES */
+.pk{display:grid;grid-template-columns:4fr 4fr 4fr;min-height:90svh}
+.pk>div{padding:40px 24px;display:flex;flex-direction:column;gap:20px}
+.pk h3{font-size:clamp(1.75rem,2.6vw,2.75rem);max-width:none;white-space:nowrap}
+.pk .who{font-size:1.25rem;max-width:26ch;line-height:1.3}
+.pk .inc{font-size:1rem;max-width:34ch;margin-top:auto}
+.pk .price{font-size:clamp(2.5rem,5vw,5rem);font-weight:600;letter-spacing:-.045em;line-height:1}
+.pk .price small{font-size:1.0625rem;font-weight:400;letter-spacing:0;margin-left:6px}
+.pk .pay{font-size:var(--small)}
+.p1{background:var(--sky)}.p2{background:var(--navy);color:#fff}.p2 h3{color:#fff}.p3{background:var(--blue);color:#fff}.p3 h3{color:#fff}
+
+/* VIDEOS */
+.vids{display:grid;grid-template-columns:1fr 1fr;gap:var(--m);padding:0 var(--m);margin-top:48px}
+.vid{position:relative;aspect-ratio:16/9;background:var(--navy);overflow:hidden}
+.vid img,.vid iframe,.vid video{width:100%;height:100%;object-fit:cover;border:0}
+.vid img{filter:grayscale(1) brightness(.6);transition:transform .8s var(--ease)}
+.vid:hover img{transform:scale(1.04)}
+.vid button{position:absolute;inset:0;border:0;background:none;color:#fff;cursor:pointer;display:flex;align-items:flex-end;justify-content:space-between;padding:20px;font:inherit;text-align:left}
+.vid button b{font-size:var(--lead);font-weight:500;letter-spacing:-.02em;max-width:18ch;line-height:1.1}
+.play{width:64px;height:64px;border-radius:50%;background:var(--brass);display:grid;place-items:center;flex:none;transition:transform .2s var(--ease)}
+.vid:hover .play{transform:scale(1.1)}
+
+/* WALL */
+.wall{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--m);padding:0 var(--m);margin-top:48px}
+.cell{aspect-ratio:1;position:relative;display:grid;place-items:center;overflow:hidden;text-decoration:none;transition:transform .3s var(--ease)}
+.cell:hover{transform:scale(.97)}
+.cell b{font-size:clamp(40px,6.4vw,110px);font-weight:600;letter-spacing:-.05em}
+.cell span{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-size:var(--small);font-weight:500}
+.cell img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+.cell b.long{font-size:clamp(28px,4.3vw,72px)}
+.c1{background:var(--navy);color:#fff}.c2{background:var(--sky);color:var(--navy)}.c3{background:var(--brass);color:var(--ink)}.c4{background:var(--blue);color:#fff}.c5{background:#fff;color:var(--navy)}
+
+/* CONTACT */
+.contact{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;padding:0 24px}
+.contact .s{grid-column:1/7;font-size:clamp(1.5rem,2.4vw,2.25rem);line-height:1.15;letter-spacing:-.03em;font-weight:500;color:var(--navy)}
+.contact .pic{grid-column:8/10}
+.contact .pic img{width:100%;max-width:170px;aspect-ratio:1;object-fit:cover;filter:grayscale(1)}
+.contact .info{grid-column:10/13;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.contact .info p:first-child{font-weight:500}
+.contact .info a{font-size:1.125rem;text-underline-offset:4px}
+.contact .info .meta{font-size:var(--small);color:var(--soft);margin-top:8px}
+.share{display:flex;flex-wrap:wrap;gap:var(--m);padding:56px var(--m) 0}
+.share .lbl{width:100%;padding:0 16px 8px;font-weight:500;color:var(--navy)}
+.share a,.share button{min-height:48px;padding:0 22px;background:var(--navy);color:#fff;text-decoration:none;display:inline-flex;align-items:center;font:inherit;font-weight:500;font-size:1rem;border:0;cursor:pointer;transition:background .2s,transform .2s var(--ease)}
+.share a:hover,.share button:hover{background:var(--blue);transform:translateY(-2px)}
+
+/* FOOTER */
+footer{margin-top:clamp(80px,12vw,200px);background:var(--navy);color:#fff;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:40px var(--m) 20px}
+.fcols{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:0 16px;font-size:1rem}
+.fcols ul{list-style:none;padding:0;display:grid;gap:6px}
+.fcols li:first-child{color:#fff;font-weight:600}
+.fcols li{color:var(--sky)}
+.fcols a{text-decoration:none}.fcols a:hover{text-decoration:underline}
+.word{width:100%;align-self:end;fill:#fff;margin-top:80px}
+.legal{font-size:var(--small);color:var(--sky);padding:16px 16px 0}
+.legal a{text-underline-offset:3px}
+
+/* ENTRANCES */
+.js [data-r]{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0ms)}
+.js [data-r].in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .board{grid-template-columns:1fr 1fr;grid-template-rows:56px auto auto auto auto;gap:6px;padding:6px;min-height:0}
+  .bar{grid-template-columns:56px 1fr auto}
+  .links{display:none}
+  .bar .btn{padding:0 18px}
+  .name{grid-column:1/-1;height:30svh;min-height:180px}
+  .name h1{font-size:22vw}
+  .photo.p-a{grid-column:1/-1;aspect-ratio:4/3}
+  .photo.p-b{display:none}
+  .duo{display:contents}
+  .say{aspect-ratio:1;font-size:19px;padding:16px}
+  .about-top,.contact{grid-template-columns:1fr}
+  .about-top h2,.about-top .lead,.contact .s,.contact .pic,.contact .info{grid-column:1/-1}
+  .about-mid{grid-template-columns:1fr;margin-top:40px;gap:6px}
+  .big,.facts{grid-column:1/-1}
+  .big p{position:static;width:auto;padding:16px 16px 12px;background:none}
+  .fieldmap{min-height:200px}
+  .mv,.pk{grid-template-columns:1fr;min-height:0}
+  .mv>div{min-height:50svh}.mv p{max-width:44ch}
+  .pk>div{min-height:70svh}
+  .pk .price{margin-top:auto}.pk h3{white-space:normal}
+  .pk .inc{margin-top:0}
+  table,thead,tbody,tr,th,td{display:block;width:100%}
+  table{width:calc(100% - 12px);margin:0 6px}
+  thead{display:none}
+  tbody tr{padding:16px 0}
+  td{height:auto;padding:4px 16px}
+  td:first-child{width:100%;font-size:1.25rem;font-weight:600}
+  td[data-l]::before{content:attr(data-l) ": ";font-weight:600;color:var(--navy)}
+  td.hl{background:var(--navy);color:#fff;margin:6px 0;padding:10px 16px}
+  td.hl::before{color:var(--brass)}
+  .calc{grid-template-columns:1fr}
+  .calc .intro,.picks{grid-column:1/-1}
+  .vids{grid-template-columns:1fr}
+  .wall{grid-template-columns:1fr 1fr;gap:6px;padding:0 6px}
+  .cell b{font-size:17vw}.cell b.long{font-size:9.5vw}
+  .fcols{grid-template-columns:1fr 1fr;gap:32px 24px}
+  footer{padding:32px 6px 20px}
+  .contact .pic img{max-width:96px}
+}
+@media (prefers-reduced-motion:reduce){
+  .shutter{animation:none;clip-path:none}.shutter img{animation:none}
+  .js [data-r]{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- ========== HERO ========== -->
+<header class="board">
+  <div class="bar">
+    <a class="tile logo" href="#inicio" aria-label="KAIROS inicio">
+      <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="#fff" stroke-width="2"/><path d="M16 3l3 10 10 3-10 3-3 10-3-10L3 16l10-3z" fill="#d6a649"/></svg>
+    </a>
+    <nav class="tile links" aria-label="Principal">
+      <a href="#nosotros">Nosotros</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#paquetes">Paquetes</a>
+      <a href="#videos">Videos</a>
+      <a href="#firmas">Firmas</a>
+    </nav>
+    <a class="btn" href="#contacto">Contáctanos</a>
+  </div>
+
+  <div class="tile name" id="inicio"><h1>KAIROS</h1></div>
+  <div class="tile photo p-a shutter"><img src="https://picsum.photos/id/1048/1600/1000" width="1600" height="1000" alt="Edificio de oficinas visto desde abajo"></div>
+  <div class="tile photo p-b"><img src="https://picsum.photos/id/1067/1600/1000" width="1600" height="1000" alt="Fachada de cristal de un edificio corporativo"></div>
+  <div class="duo">
+    <div class="tile say dark">Cinco firmas, un solo equipo de consultoría para tu empresa.</div>
+    <div class="tile say accent">Kairos es el momento oportuno: llegamos cuando tu empresa más lo necesita.</div>
+  </div>
+</header>
+
+<main>
+<!-- ========== NOSOTROS ========== -->
+<section class="sec" id="nosotros" aria-labelledby="t-nos">
+  <div class="about-top">
+    <h2 id="t-nos" data-r>El momento oportuno</h2>
+    <p class="lead" data-r style="--d:90ms">En griego antiguo, kairós es el instante justo para actuar. Reunimos cinco consultorías para diagnosticar, ordenar y acompañar a las empresas que quieren crecer con método.</p>
+  </div>
+  <div class="about-mid">
+    <div class="big" data-r>
+      <img src="https://picsum.photos/id/1031/1600/1000" width="1600" height="1000" alt="Sala de juntas con mesa larga y ventanales" loading="lazy">
+      <p>Tecnología, clima laboral, administración, dirección y proyectos: cada firma aporta su especialidad y trabajamos bajo una misma metodología de entrega.</p>
+    </div>
+    <div class="facts" data-r style="--d:120ms">
+      <div class="fieldmap">
+        <svg viewBox="0 0 200 140" aria-hidden="true"><path d="M20 70 60 20l50 10 40-14 30 40-14 40-40 28-50-8-36-20z"/><circle class="dot" cx="104" cy="70" r="9" style="fill:#d6a649"/></svg>
+        <span>León, Guanajuato · Bajío, México</span>
+      </div>
+      <div class="kv">
+        <div><b>5</b>firmas asociadas</div>
+        <div><b>4 a 6 semanas</b>por diagnóstico</div>
+        <div><b>MXN</b>cotización en pesos</div>
+        <div><b>6 meses</b>contrato de iguala</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== MISION / VISION ========== -->
+<section class="sec" aria-label="Misión y visión">
+  <div class="mv">
+    <div class="a" data-r>
+      <h3>Misión</h3>
+      <p>Ayudar a las empresas a ordenar su operación y tomar mejores decisiones, con diagnósticos claros y acompañamiento cercano.</p>
+    </div>
+    <div class="b" data-r style="--d:100ms">
+      <h3>Visión</h3>
+      <p>Ser la consultoría de referencia para las empresas del Bajío por la calidad y la honestidad de nuestro trabajo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SERVICIOS (tabla) ========== -->
+<section class="sec" id="servicios" aria-labelledby="t-srv">
+  <div class="tbl-head"><h2 id="t-srv" data-r>Servicios y honorarios</h2></div>
+  <div data-r>
+  <table>
+    <thead><tr>
+      <th>Servicio principal</th><th>Firma</th><th>Costo operativo mensual</th><th class="hl">Honorario (proyecto)</th>
+    </tr></thead>
+    <tbody>
+      <tr><td>Gestión en Tecnologías de la Información</td><td data-l="Firma">CORONA2</td><td data-l="Costo operativo">$5,500 – $9,500 MXN</td><td class="hl" data-l="Honorario">$18,000 – $48,000 MXN</td></tr>
+      <tr><td>Diagnóstico de Clima Laboral</td><td data-l="Firma">AOMY</td><td data-l="Costo operativo">$4,000 – $7,500 MXN</td><td class="hl" data-l="Honorario">$24,000 – $45,000 MXN</td></tr>
+      <tr><td>Diagnóstico Administrativo Empresarial</td><td data-l="Firma">YoguR</td><td data-l="Costo operativo">$4,000 – $7,000 MXN</td><td class="hl" data-l="Honorario">$22,000 – $42,000 MXN</td></tr>
+      <tr><td>Diagnóstico Gerencial y Operativo</td><td data-l="Firma">HG</td><td data-l="Costo operativo">$6,000 – $11,000 MXN</td><td class="hl" data-l="Honorario">$35,000 – $75,000 MXN</td></tr>
+      <tr><td>Coordinación Integral de Proyectos</td><td data-l="Firma">DanFlor</td><td data-l="Costo operativo">$4,000 – $7,500 MXN</td><td class="hl" data-l="Honorario">$25,000 – $55,000 MXN</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">Los rangos dependen del alcance de cada proyecto (duración de 4 a 6 semanas). Todos los precios en pesos mexicanos.</p>
+</section>
+
+<!-- ========== CALCULADORA ========== -->
+<section class="sec" aria-labelledby="t-cal">
+  <div class="calc">
+    <div class="intro">
+      <h2 id="t-cal" data-r>Arma tu diagnóstico</h2>
+      <p data-r style="--d:90ms">Elige los servicios que necesitas y compara el precio por separado contra el Paquete 1 completo.</p>
+    </div>
+    <div class="picks" data-r style="--d:120ms">
+      <label class="pick"><input type="checkbox" data-p="18000"><span>Tecnologías de la información</span><em>$18,000</em></label>
+      <label class="pick"><input type="checkbox" data-p="24000"><span>Clima laboral</span><em>$24,000</em></label>
+      <label class="pick"><input type="checkbox" data-p="22000"><span>Administrativo</span><em>$22,000</em></label>
+      <label class="pick"><input type="checkbox" data-p="35000"><span>Gerencial y operativo</span><em>$35,000</em></label>
+      <label class="pick"><input type="checkbox" data-p="25000"><span>Coordinación de proyectos</span><em>$25,000</em></label>
+      <div class="sum" aria-live="polite">
+        <div class="tot" id="tot">$0</div>
+        <div class="save" id="save">Marca los servicios que te interesan</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PAQUETES ========== -->
+<section class="sec" id="paquetes" aria-label="Paquetes de servicio">
+  <div class="pk">
+    <div class="p1" data-r>
+      <h3>Diagnóstico 360°</h3>
+      <p class="who">Para quien quiere conocer el estado real de su empresa.</p>
+      <p class="inc">Los cinco diagnósticos: tecnología, clima laboral, administración, gerencial y operativo, y coordinación de proyectos. Entrega con informe ejecutivo final en 4 a 6 semanas.</p>
+      <p class="price">$105,000<small>MXN + IVA</small></p>
+      <p class="pay">50% al inicio y 50% a la entrega del informe.</p>
+      <a class="btn dark" href="#contacto">Cotizar paquete</a>
+    </div>
+    <div class="p2" data-r style="--d:90ms">
+      <h3>Reestructura operativa</h3>
+      <p class="who">Para quien ya sabe qué corregir y necesita ejecutarlo.</p>
+      <p class="inc">Planeación preventivo-técnica, reestructuración administrativa, implementación de clima laboral y coordinación PMO activa con alcance ampliado.</p>
+      <p class="price">$225,000<small>MXN + IVA</small></p>
+      <p class="pay">30% anticipo, 40% en avance (mes 2) y 30% a la entrega.</p>
+      <a class="btn" href="#contacto">Cotizar paquete</a>
+    </div>
+    <div class="p3" data-r style="--d:180ms">
+      <h3>Iguala mensual</h3>
+      <p class="who">Para mantener la mejora continua mes con mes.</p>
+      <p class="inc">Soporte e intervenciones mensuales programadas de las cinco firmas. Descuento de 15% sobre la referencia por recurrencia.</p>
+      <p class="price">$48,500<small>MXN / mes + IVA</small></p>
+      <p class="pay">Pago mensual anticipado. Contrato mínimo sugerido: 6 meses.</p>
+      <a class="btn" href="#contacto">Cotizar paquete</a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== VIDEOS ========== -->
+<section class="sec" id="videos" aria-labelledby="t-vid">
+  <div class="tbl-head" style="margin-bottom:0"><h2 id="t-vid" data-r>Conócenos en video</h2></div>
+  <!-- Para cambiar un video: pega el ID de YouTube en data-yt (ej. data-yt="dQw4w9WgXcQ") -->
+  <div class="vids">
+    <div class="vid" data-r data-yt="">
+      <img src="https://picsum.photos/id/1062/1600/900" width="1600" height="900" alt="" loading="lazy">
+      <button type="button"><b>Quiénes somos y cómo trabajamos</b><span class="play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M5 3l14 8-14 8z" fill="#101826"/></svg></span></button>
+    </div>
+    <div class="vid" data-r style="--d:90ms" data-yt="">
+      <img src="https://picsum.photos/id/1076/1600/900" width="1600" height="900" alt="" loading="lazy">
+      <button type="button"><b>Así es un diagnóstico 360°</b><span class="play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M5 3l14 8-14 8z" fill="#101826"/></svg></span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FIRMAS ========== -->
+<section class="sec" id="firmas" aria-labelledby="t-fir">
+  <div class="tbl-head" style="margin-bottom:0"><h2 id="t-fir" data-r>Las cinco firmas</h2></div>
+  <div class="wall">
+    <a class="cell c1" href="#servicios" data-r><b class="long">CORONA2</b><span>Tecnologías de la información</span></a>
+    <a class="cell c2" href="#servicios" data-r style="--d:60ms"><b>AOMY</b><span>Clima laboral</span></a>
+    <div class="cell" data-r style="--d:120ms"><img src="https://picsum.photos/id/1005/800/800" width="800" height="800" alt="Equipo de trabajo conversando" loading="lazy"></div>
+    <a class="cell c3" href="#servicios" data-r style="--d:180ms"><b>YoguR</b><span>Administración</span></a>
+    <div class="cell" data-r><img src="https://picsum.photos/id/1011/800/800" width="800" height="800" alt="Persona escribiendo en una libreta" loading="lazy"></div>
+    <a class="cell c4" href="#servicios" data-r style="--d:60ms"><b>HG</b><span>Gerencial y operativo</span></a>
+    <a class="cell c5" href="#servicios" data-r style="--d:120ms"><b>DanFlor</b><span>Coordinación de proyectos</span></a>
+    <a class="cell c1" href="#contacto" data-r style="--d:180ms"><b>360°</b><span>Todas juntas</span></a>
+  </div>
+</section>
+
+<!-- ========== CONTACTO ========== -->
+<section class="sec" id="contacto" aria-labelledby="t-con">
+  <h2 id="t-con" class="sr">Contacto</h2>
+  <div class="contact">
+    <p class="s" data-r>Cuéntanos qué necesita tu empresa y te cotizamos a la medida.</p>
+    <div class="pic" data-r style="--d:90ms"><img src="https://picsum.photos/id/1025/400/400" width="400" height="400" alt="" loading="lazy"></div>
+    <div class="info" data-r style="--d:150ms">
+      <p>¿Listo para empezar?</p>
+      <a href="mailto:contacto@kairos.example">contacto@kairos.example</a>
+      <a href="https://wa.me/520000000000" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+      <p class="meta">León, Gto. · Respondemos en menos de 24 horas</p>
+    </div>
+  </div>
+
+  <div class="share">
+    <p class="lbl">Comparte esta página</p>
+    <a id="sh-wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+    <a id="sh-fb" href="#" target="_blank" rel="noopener">Facebook</a>
+    <a id="sh-mail" href="#">Correo</a>
+    <button type="button" id="sh-copy">Copiar enlace</button>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="fcols">
+    <ul><li>KAIROS</li><li>Consultoría empresarial</li><li>León, Guanajuato</li></ul>
+    <ul><li>Navegar</li><li><a href="#nosotros">Nosotros</a></li><li><a href="#servicios">Servicios</a></li><li><a href="#paquetes">Paquetes</a></li></ul>
+    <ul><li>Redes</li><li><a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a></li></ul>
+    <ul><li>Contacto</li><li><a href="mailto:contacto@kairos.example">contacto@kairos.example</a></li><li>Lunes a viernes</li><li>9:00 a 18:00</li></ul>
+  </div>
+  <div></div>
+  <div>
+    <svg class="word" viewBox="0 0 560 130" role="img" aria-label="KAIROS"><text x="0" y="118" font-family="Switzer,sans-serif" font-weight="600" font-size="156" textLength="560" lengthAdjust="spacingAndGlyphs" letter-spacing="-6">KAIROS</text></svg>
+    <p class="legal">© 2026 KAIROS · Proyecto académico. Fotografías de <a href="https://picsum.photos" target="_blank" rel="noopener">Lorem Picsum</a> (Unsplash), de uso libre.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Entradas al hacer scroll
+  var els=document.querySelectorAll('[data-r]');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+    els.forEach(function(el){io.observe(el)});
+  }else els.forEach(function(el){el.classList.add('in')});
+
+  // Calculadora
+  var inputs=document.querySelectorAll('[data-p]'),fmt=function(n){return '$'+n.toLocaleString('es-MX')};
+  function calc(){
+    var s=0,c=0;inputs.forEach(function(i){if(i.checked){s+=+i.dataset.p;c++}});
+        var tot=document.getElementById('tot'),sv=document.getElementById('save');
+    if(c===5){tot.textContent=fmt(105000);sv.textContent='Suma por separado '+fmt(s)+'. Con el Paquete 1 ahorras '+fmt(s-105000)}
+    else if(c===0){tot.textContent='$0';sv.textContent='Marca los servicios que te interesan'}
+    else{tot.textContent=fmt(s);sv.textContent='Por separado, '+fmt(s)+'. Con los cinco el paquete baja a $105,000'}
+  }
+  inputs.forEach(function(i){i.addEventListener('change',calc)});
+
+  // Videos: cargan YouTube si data-yt tiene ID
+  document.querySelectorAll('.vid').forEach(function(v){
+    v.querySelector('button').addEventListener('click',function(){
+      var id=v.dataset.yt;
+      if(!id){window.open('https://www.youtube.com/','_blank','noopener');return}
+      v.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1" title="Video KAIROS" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+    });
+  });
+
+  // Compartir
+  var u=encodeURIComponent(location.href),t=encodeURIComponent('KAIROS · Consultoría empresarial');
+  document.getElementById('sh-wa').href='https://wa.me/?text='+t+'%20'+u;
+  document.getElementById('sh-fb').href='https://www.facebook.com/sharer/sharer.php?u='+u;
+  document.getElementById('sh-mail').href='mailto:?subject='+t+'&body='+u;
+  var cp=document.getElementById('sh-copy');
+  cp.addEventListener('click',function(){
+    (navigator.clipboard?navigator.clipboard.writeText(location.href):Promise.reject()).then(function(){cp.textContent='¡Enlace copiado!'},function(){cp.textContent='Copia la dirección del navegador'});
+    setTimeout(function(){cp.textContent='Copiar enlace'},2200);
+  });
+})();
+</script>
+</body>
+</html>
