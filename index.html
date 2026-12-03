@@ -40,14 +40,32 @@ h2{font-size:var(--head);max-width:16ch}
 .btn.dark:hover{background:var(--blue)}
 
 /* HERO BOARD */
-.board{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:60px minmax(300px,1fr) minmax(300px,1fr);gap:var(--m);padding:var(--m);min-height:100svh}
+.board{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(280px,1fr) minmax(280px,1fr);gap:var(--m);padding:var(--m);min-height:calc(100svh - 76px)}
 .tile{position:relative;overflow:hidden;border-radius:var(--r)}
-.bar{grid-column:1/-1;display:grid;grid-template-columns:60px 1fr auto;gap:var(--m)}
-.logo{background:var(--navy);display:grid;place-items:center}
-.links{background:var(--paper-2);display:flex;align-items:center;gap:clamp(14px,2.4vw,40px);padding:0 24px;font-size:var(--small);font-weight:500;overflow:hidden}
-.links a{text-decoration:none;white-space:nowrap}
-.links a:hover{text-decoration:underline;text-underline-offset:4px}
-.bar .btn{min-height:60px}
+.top{position:sticky;top:0;z-index:50;display:flex;align-items:stretch;height:76px;background:var(--navy);color:#fff;transition:height .3s var(--ease)}
+.top.scrolled{height:62px}
+.brand{display:flex;align-items:center;gap:14px;padding:0 28px 0 20px;text-decoration:none;color:#fff;flex:none}
+.brand img{width:44px;height:44px;transition:transform .5s var(--ease)}
+.brand:hover img{transform:rotate(-20deg)}
+.brand b{display:block;font-size:1.25rem;font-weight:600;letter-spacing:.02em;line-height:1}
+.brand small{display:block;font-size:var(--small);color:var(--sky);margin-top:4px;line-height:1.1}
+.menu{display:flex;align-items:center;gap:clamp(16px,2.2vw,36px);margin-left:auto;padding:0 28px}
+.menu a{position:relative;color:#fff;text-decoration:none;font-size:1rem;font-weight:500;padding:8px 0;white-space:nowrap}
+.menu a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--brass);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.menu a:hover::after,.menu a.on::after{transform:scaleX(1)}
+.menu a.on{color:var(--brass)}
+.m-only{display:none}
+.tel{display:flex;align-items:center;padding:0 24px;color:var(--sky);text-decoration:none;font-weight:500;font-size:1rem;background:var(--blue);white-space:nowrap;transition:background .2s,color .2s}
+.tel:hover{background:#365a93;color:#fff}
+.top .cta{min-height:0;height:100%;padding:0 32px}
+.burger{display:none;margin-left:auto;background:none;border:0;color:#fff;font:inherit;font-weight:500;padding:0 20px;cursor:pointer;align-items:center;gap:10px}
+.burger span{width:20px;height:2px;background:currentColor;position:relative;transition:background .2s}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:20px;height:2px;background:currentColor;transition:transform .3s var(--ease)}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+.burger[aria-expanded="true"] span{background:transparent}
+.burger[aria-expanded="true"] span::before{transform:translateY(6px) rotate(45deg)}
+.burger[aria-expanded="true"] span::after{transform:translateY(-6px) rotate(-45deg)}
+[id]{scroll-margin-top:72px}
 .name{background:#fff;display:flex;align-items:flex-end;padding:24px}
 .ilus{background:#fff;display:grid;place-items:center;padding:32px}
 .ilus img{width:100%;height:100%;max-height:100%;object-fit:contain}
@@ -208,10 +226,16 @@ footer{margin-top:clamp(80px,12vw,200px);background:var(--navy);color:#fff;min-h
 .js [data-r].in{opacity:1;transform:none}
 
 @media (max-width:900px){
-  .board{grid-template-columns:1fr 1fr;grid-template-rows:56px auto auto auto auto;gap:6px;padding:6px;min-height:0}
-  .bar{grid-template-columns:56px 1fr auto}
-  .links{display:none}
-  .bar .btn{padding:0 18px}
+  .board{grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto auto;gap:6px;padding:6px;min-height:0}
+  .top{height:64px}.top.scrolled{height:58px}
+  .brand{padding:0 12px 0 14px;gap:10px}.brand img{width:38px;height:38px}
+  .tel{display:none}
+  .burger{display:flex}
+  .menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:8px 20px 24px;background:var(--navy);margin:0}
+  .menu.open{display:flex}
+  .menu a{font-size:1.375rem;padding:14px 0}
+  .menu a::after{bottom:6px;right:auto;width:40px}
+  .m-only{display:block}
   .name{grid-column:1/-1;height:30svh;min-height:180px}
   .ilus{background:#fff;display:grid;place-items:center;padding:32px}
 .ilus img{width:100%;height:100%;max-height:100%;object-fit:contain}
@@ -259,7 +283,7 @@ footer{margin-top:clamp(80px,12vw,200px);background:var(--navy);color:#fff;min-h
   .contact .s,.contact .pic,.contact .info{grid-row:auto}.contact .pic img.ilus-con{max-width:240px}.contact .info{padding:28px 20px}
 }
 @media (max-width:900px){.js [data-r]{opacity:1;transform:none;transition:none}}
-@media (max-width:560px){.cards{grid-template-columns:1fr 1fr}.dist{grid-template-columns:1fr}.pick{padding:0 16px}}
+@media (max-width:560px){.top .cta{padding:0 14px;font-size:.9375rem}.burger{padding:0 14px}.brand small{display:none}.cards{grid-template-columns:1fr 1fr}.dist{grid-template-columns:1fr}.pick{padding:0 16px}}
 @media (prefers-reduced-motion:reduce){
   .shutter{animation:none;clip-path:none}.shutter img{animation:none}
   .js [data-r]{opacity:1;transform:none;transition:none}
@@ -270,21 +294,25 @@ footer{margin-top:clamp(80px,12vw,200px);background:var(--navy);color:#fff;min-h
 <body>
 
 <!-- ========== HERO ========== -->
-<header class="board">
-  <div class="bar">
-    <a class="tile logo" href="#inicio" aria-label="KAIROS inicio">
-      <img src="img/logo-circulo.png" width="44" height="44" alt="">
-    </a>
-    <nav class="tile links" aria-label="Principal">
-      <a href="#quienes">Quiénes somos</a>
-      <a href="#servicios">Servicios</a>
-      <a href="#paquetes">Paquetes</a>
-      <a href="#videos">Videos</a>
-      <a href="#firmas">Equipo</a>
-    </nav>
-    <a class="btn" href="#contacto">Contáctanos</a>
-  </div>
+<div class="top" id="top">
+  <a class="brand" href="#inicio" aria-label="KAIROS, ir al inicio">
+    <img src="img/logo-circulo.png" width="44" height="44" alt="">
+    <span><b>KAIROS</b><small>Consultoría Estratégica · Salamanca</small></span>
+  </a>
+  <nav class="menu" id="menu" aria-label="Principal">
+    <a href="#quienes">Quiénes somos</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#paquetes">Paquetes</a>
+    <a href="#videos">Videos</a>
+    <a href="#firmas">Equipo</a>
+    <a class="m-only" href="#contacto">Contacto</a>
+  </nav>
+  <a class="tel" href="tel:+524641555074">464 155 5074</a>
+  <a class="btn cta" href="#contacto">Contáctanos</a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu"><span aria-hidden="true"></span>Menú</button>
+</div>
 
+<header class="board">
   <div class="tile name" id="inicio"><h1><img src="img/logo-kairos.png" width="1369" height="608" alt="KAIROS"></h1></div>
   <div class="tile photo p-a shutter"><img class="color" src="img/edificio-kairos.jpg" width="1456" height="720" alt="Edificio de KAIROS Consultoría Estratégica en Salamanca"></div>
   <div class="tile ilus p-b"><img src="img/ilus-plan.svg" width="960" height="654" alt="Ilustración: consultora presentando un plan con gráficas de crecimiento"></div>
@@ -515,6 +543,19 @@ footer{margin-top:clamp(80px,12vw,200px);background:var(--navy);color:#fff;min-h
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:0,rootMargin:"0px 0px 12% 0px"});
     els.forEach(function(el){io.observe(el)});
   }else els.forEach(function(el){el.classList.add('in')});
+
+
+  // Barra: menú en celular, sombra al bajar, link activo según sección
+  var top=document.getElementById('top'),menu=document.getElementById('menu'),bg=top.querySelector('.burger');
+  bg.addEventListener('click',function(){var o=menu.classList.toggle('open');bg.setAttribute('aria-expanded',o)});
+  menu.addEventListener('click',function(e){if(e.target.tagName==='A'){menu.classList.remove('open');bg.setAttribute('aria-expanded','false')}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.classList.contains('open')){menu.classList.remove('open');bg.setAttribute('aria-expanded','false');bg.focus()}});
+  addEventListener('scroll',function(){top.classList.toggle('scrolled',scrollY>40)},{passive:true});
+  if('IntersectionObserver' in window){
+    var links={};menu.querySelectorAll('a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a});
+    var so=new IntersectionObserver(function(es){es.forEach(function(e){var a=links[e.target.id];if(a&&e.isIntersecting){menu.querySelectorAll('a.on').forEach(function(x){x.classList.remove('on')});a.classList.add('on')}})},{rootMargin:'-45% 0px -50% 0px'});
+    Object.keys(links).forEach(function(id){var el=document.getElementById(id);if(el)so.observe(el)});
+  }
 
   // Calculadora
   var inputs=document.querySelectorAll('[data-p]'),fmt=function(n){return '$'+n.toLocaleString('es-MX')};
